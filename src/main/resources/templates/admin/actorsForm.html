@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head th:replace="layouts/base-layout :: head">
+
+</head>
+<body>
+
+	<nav th:replace="layouts/base-layout :: nav"></nav>
+
+
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+
+			<div class="col-6">
+
+				<div class="alert alert-success text-center" th:if="${peliGuardada}"
+					th:text="${peliGuardada}"></div>
+
+				<form th:action="@{/actores/guardarActor}" th:object="${actor}"
+					method="POST">
+
+					<select class="form-select" th:field="*{pelicula}">
+						<option th:value="${film.id}" th:text="${film.titulo}"></option>
+					</select>
+
+					<h4 class="text-center mt-4">Actores todos en git</h4>
+
+					<div class="form-group mt-2">
+						<input type="text" th:field="*{nombre}" class="form-control"
+							placeholder="Nombre" />
+					</div>
+
+					<div class="form-group mt-2">
+						<input type="text" th:field="*{apellido}" class="form-control"
+							placeholder="Apellido" />
+					</div>
+
+
+					<div class="form-group mt-2">
+						<button type="submit" class="btn btn-secondary form-control">Guardar
+							actor</button>
+					</div>
+
+
+
+
+				</form>
+
+
+			</div>
+
+		</div>
+
+
+	</div>
+
+
+
+
+
+</body>
+</html>
